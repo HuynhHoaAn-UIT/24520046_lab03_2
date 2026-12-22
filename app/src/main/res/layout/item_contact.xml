@@ -1,18 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/tv_contact"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:minHeight="82dp"
-    android:gravity="center_vertical"
-    android:paddingStart="20dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="16dp"
-    android:paddingBottom="16dp"
-    android:background="@drawable/contact_item_background"
-    android:textColor="#172B4D"
-    android:textSize="16sp"
-    android:fontFamily="sans"
-    android:lineSpacingExtra="5dp"
-    android:clickable="false"
-    android:focusable="false" />
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:padding="18dp" android:textSize="17sp" android:textColor="#163858"/>

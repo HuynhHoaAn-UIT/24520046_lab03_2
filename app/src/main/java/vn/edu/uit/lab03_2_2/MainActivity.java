@@ -4,16 +4,14 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
-import android.widget.Toast;
-
-import androidx.appcompat.app.AppCompatActivity;
+import android.app.Activity;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
     private DatabaseHandler db;
-    private List<Contact> contacts = new ArrayList<>();
+    private List<Contact> contacts;
     private final List<String> display = new ArrayList<>();
     private ArrayAdapter<String> adapter;
 
@@ -24,15 +22,6 @@ public class MainActivity extends AppCompatActivity {
 
         db = new DatabaseHandler(this);
 
-        // Chi them du lieu mau khi bang con trong
-        if (db.getContactsCount() == 0) {
-            Log.d("Insert: ", "Inserting ..");
-            db.addContact(new Contact("Ravi", "9100000000"));
-            db.addContact(new Contact("Srinivas", "9199999999"));
-            db.addContact(new Contact("Tommy", "9522222222"));
-            db.addContact(new Contact("Karthik", "9533333333"));
-        }
-
         ListView lv = findViewById(R.id.lv_contact);
         adapter = new ArrayAdapter<>(this, R.layout.item_contact, display);
         lv.setAdapter(adapter);
@@ -41,7 +30,6 @@ public class MainActivity extends AppCompatActivity {
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
             Contact c = contacts.get(position);
             db.deleteContact(c);
-            Toast.makeText(this, "Da xoa: " + c.getName(), Toast.LENGTH_SHORT).show();
             refresh();
             return true;
         });
@@ -54,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
         display.clear();
         for (Contact cn : contacts) {
             String log = cn.getName() + "\n" + cn.getPhoneNumber() + "  •  ID: " + cn.getID();
-            Log.e("Name: ", log);
+            Log.d("Contact", log);
             display.add(log);
         }
         adapter.notifyDataSetChanged();

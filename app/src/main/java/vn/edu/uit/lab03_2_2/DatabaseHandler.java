@@ -28,6 +28,10 @@ public class DatabaseHandler extends SQLiteOpenHelper {
                 + KEY_NAME + " TEXT,"
                 + KEY_PH_NO + " TEXT" + ")";
         db.execSQL(CREATE_CONTACTS_TABLE);
+        // Chỉ tạo mẫu khi SQLite tạo bảng lần đầu.
+        db.execSQL("INSERT INTO contacts(name, phone_number) VALUES " +
+                "('Ravi','9100000000'), ('Srinivas','9199999999'), " +
+                "('Tommy','9522222222'), ('Karthik','9533333333')");
     }
 
     @Override
@@ -91,12 +95,4 @@ public class DatabaseHandler extends SQLiteOpenHelper {
         db.close();
     }
 
-    public int getContactsCount() {
-        SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CONTACTS, null);
-        int count = cursor.getCount();
-        cursor.close();
-        db.close();
-        return count;
-    }
 }
