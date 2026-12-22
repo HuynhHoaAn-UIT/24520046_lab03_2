@@ -1,14 +1,13 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'vn.edu.uit.lab03_2_2'
-    compileSdk 35
+    namespace = 'vn.edu.uit.lab03_2_2'
+    compileSdk = 35
     defaultConfig {
-        applicationId 'vn.edu.uit.lab03_2_2'
-        minSdk 24
-        targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        applicationId = 'vn.edu.uit.lab03_2_2'
+        minSdk = 24
+        targetSdk = 34
+        versionCode = 1
+        versionName = '1.0'
     }
 }
-
